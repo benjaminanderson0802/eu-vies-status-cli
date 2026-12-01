@@ -178,11 +178,17 @@ describe('fetchViesStatus', () => {
   it('throws a clear timeout error when AbortSignal fires', async () => {
     const fetchImpl = (_url, init) =>
       new Promise((_resolve, reject) => {
-        init.signal.addEventListener('abort', () => {
-          const err = new Error('The operation was aborted due to timeout');
-          err.name = 'TimeoutError';
-          reject(err);
-        });
+        const keepAlive = setTimeout(() => {}, 5000);
+        init.signal.addEventListener(
+          'abort',
+          () => {
+            clearTimeout(keepAlive);
+            const err = new Error('The operation was aborted due to timeout');
+            err.name = 'TimeoutError';
+            reject(err);
+          },
+          { once: true }
+        );
       });
 
     await assert.rejects(
@@ -294,11 +300,17 @@ describe('checkVatNumber', () => {
   it('maps request timeout to viesUnavailable: true', async () => {
     const fetchImpl = (_url, init) =>
       new Promise((_resolve, reject) => {
-        init.signal.addEventListener('abort', () => {
-          const err = new Error('Timed out');
-          err.name = 'TimeoutError';
-          reject(err);
-        });
+        const keepAlive = setTimeout(() => {}, 5000);
+        init.signal.addEventListener(
+          'abort',
+          () => {
+            clearTimeout(keepAlive);
+            const err = new Error('Timed out');
+            err.name = 'TimeoutError';
+            reject(err);
+          },
+          { once: true }
+        );
       });
 
     const result = await checkVatNumber('DE', '123456789', {
