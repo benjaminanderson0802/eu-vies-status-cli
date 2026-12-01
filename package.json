@@ -1,0 +1,49 @@
+{
+  "name": "eu-vies-status-cli",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI & JS library to monitor live EU VIES availability (28 EU/XI nodes) and validate EU VAT numbers",
+  "type": "module",
+  "license": "MIT",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "bin": {
+    "vies-status": "./bin/vies-status.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "homepage": "https://plugins.andersonfactory.com/vies-status/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/benjaminanderson0802/eu-vies-status-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/benjaminanderson0802/eu-vies-status-cli/issues"
+  },
+  "author": "Anderson Factory <ben@andersoneducation.us> (https://plugins.andersonfactory.com)",
+  "keywords": [
+    "vies",
+    "eu-vat",
+    "vat-validation",
+    "woocommerce",
+    "cli",
+    "e-commerce",
+    "monitoring"
+  ]
+}
